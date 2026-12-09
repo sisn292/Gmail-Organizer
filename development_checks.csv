@@ -1,0 +1,6 @@
+subject,message,expected_category,expected_priority
+,"Hi, do you offer discounts if I purchase 20 laptops for my company?",Sales,Low
+,My laptop arrived damaged and I would like a refund.,Complaint,Medium
+,My computer keeps shutting down randomly. Can you help?,Technical support,Medium
+,I placed an order two weeks ago and still haven’t received it.,Delivery,Medium
+,My laptop charger is overheating and producing smoke.,Technical support,High
