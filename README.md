@@ -30,3 +30,6 @@ Sales leads use category and purchase-intent keywords, not a verified revenue pr
 
 ## Cloud roadmap
 See CLOUD.md. No cloud hosting, multi-user login or production database is active. Never expose this local server publicly.
+
+## Workspace consistency and removal
+The overview, Testing Lab and Manual Gmail now share the same palette and navigation. Remove from queue hides an item in the current monitoring session and prevents repeat processing while its ID remains tracked; use the Removed filter to restore it. Manual Gmail removal hides an item in that page session; Restore removed reloads it. Neither action trashes or deletes mail or Gmail drafts. Testing Lab removal deletes only the selected test from browser history.

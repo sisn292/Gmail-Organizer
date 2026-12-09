@@ -114,7 +114,9 @@ class Monitor:
         if fields['category'] not in CATEGORIES or fields['priority'] not in PRIORITIES or not isinstance(fields['summary'],str) or len(fields['summary'])>3000 or not isinstance(fields['reply'],str) or len(fields['reply'])>15000: raise ValueError('Invalid review fields.')
         with self.lock:
             if mid not in self.rows: raise ValueError('Message is no longer in the queue.')
-            row=self.rows[mid]; row.update(fields)
+            row=self.rows[mid]
+            if row.get('state')=='Removed': raise ValueError('Restore the enquiry before editing it.')
+            row.update(fields)
             if row.get('safety_flag'): row['priority']='High'
             if row.get('state')!='Draft saved': row['state']='Needs review'
             else: row['state']='Needs review' # edits invalidate the earlier approval
@@ -137,6 +139,17 @@ class Monitor:
         if action=='pause': return self.pause()
         if action=='edit': return self.edit(data)
         if action=='draft': return self.draft(data)
+        if action in ('remove','restore'):
+            with self.lock:
+                row=self.rows.get(data.get('id'))
+                if row is None: raise ValueError('Message is no longer in the queue.')
+                if action=='remove':
+                    if row.get('state')!='Removed':
+                        row['previous_state']=row['state']
+                        row['state']='Removed'
+                elif row.get('state')=='Removed':
+                    row['state']=row.pop('previous_state','Needs review')
+                return self.snapshot()
         if action=='retry':
             with self.lock:
                 if self.rows.get(data.get('id'),{}).get('state')!='Error': raise ValueError('Only failed messages can be retried.')
