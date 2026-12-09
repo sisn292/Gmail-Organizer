@@ -1,0 +1,101 @@
+subject,message,expected_category,expected_priority
+,My package was sent to the wrong suburb. Can you help locate it?,Delivery,Medium
+,Only one of the three boxes in my shipment has arrived.,Delivery,Medium
+,Is your showroom wheelchair accessible?,Other,Low
+,Can I order a single sample before making a wholesale purchase?,Sales,Low
+,The software update failed and now the app will not open.,Technical support,Medium
+,The courier left my order at a different address. Can you investigate?,Delivery,Medium
+,Do you stock USB-C docking stations compatible with a ThinkPad?,Sales,Low
+,The laptop cannot connect to my home wireless network.,Technical support,Medium
+,What are your trade pricing options for regular business customers?,Sales,Low
+,My payment failed but the amount was deducted from my account.,Billing,Medium
+,My card was charged twice for the same purchase.,Billing,Medium
+,What warranty is included with a new desktop computer?,Sales,Low
+,The printer is showing error code E04 and will not print.,Technical support,Medium
+,How can I get my new webcam to work with my desktop?,Technical support,Medium
+,The invoice shows a different amount from the agreed quote.,Billing,Medium
+,The parcel is at a depot and I cannot collect it. Can you arrange redelivery?,Delivery,Medium
+,My parcel is marked as delayed in transit. Can you find out why?,Delivery,Medium
+,Could you tell me the address of your head office?,Other,Low
+,There is an unfamiliar charge on my monthly statement.,Billing,Medium
+,My tracking number has not updated for six days. Can you check?,Delivery,Medium
+,My laptop arrived with a missing key. I would prefer a refund.,Complaint,Medium
+,The refurbished laptop is in much worse condition than described. I want to return it.,Complaint,Medium
+,I would like to return an unopened cable that I no longer need.,Complaint,Medium
+,What is the best way to contact your reception?,Other,Low
+,The discount was agreed but is missing from the invoice.,Billing,Medium
+,I am still waiting for the second part of my order.,Delivery,Medium
+,The invoice lists an item we did not purchase.,Billing,Medium
+,I paid for a new item but received a used one. I would like a replacement.,Complaint,Medium
+,I received a payment reminder for an invoice we already settled.,Billing,Medium
+,I am disappointed that my warranty claim was declined. Can a manager review it?,Complaint,Medium
+,We are opening a new office and would like a quote for networking equipment.,Sales,Low
+,Could you check if my order has been dispatched yet?,Delivery,Medium
+,I cannot get the scanner driver to recognise the device.,Technical support,Medium
+,The mouse cursor jumps around even after changing the batteries.,Technical support,Medium
+,Can you correct the company name on our tax invoice?,Billing,Medium
+,I received a tracking number but the link does not work.,Delivery,Medium
+,The power bank battery is swollen and the casing is splitting.,Technical support,High
+,I need to correct the postcode on my order before dispatch.,Delivery,Medium
+,Our accounts team needs the correct purchase order number on the invoice.,Billing,Medium
+,Can you explain which of your laptops supports two external displays?,Sales,Low
+,Where is the parcel I ordered on Monday?,Delivery,Medium
+,Your staff member was rude when I visited the shop. Please look into this.,Complaint,Medium
+,My order is still waiting for dispatch after a week.,Delivery,Medium
+,Could you change the shipping address on my unshipped order?,Delivery,Medium
+,The keyboard I received has a cracked case. I would like to return it.,Complaint,Medium
+,The docking station is not detecting my second display.,Technical support,Medium
+,The router stops providing Wi-Fi several times a day.,Technical support,Medium
+,My computer freezes when I open a spreadsheet.,Technical support,Medium
+,Could you tell me whether the monitor includes a stand before I buy it?,Sales,Low
+,The screen protector was already cracked when I opened the package.,Complaint,Medium
+,There is a burning smell coming from the power supply.,Technical support,High
+,The estimated arrival date passed last week and my package has not arrived.,Delivery,Medium
+,What is the price difference between your two business printer models?,Sales,Low
+,The parcel has been stuck in Auckland since last Thursday.,Delivery,Medium
+,Would you be able to supply fifty extension cables next month?,Sales,Low
+,The courier says delivered but there is nothing at my door.,Delivery,Medium
+,The Bluetooth speaker will not pair with my phone.,Technical support,Medium
+,The battery percentage drops unusually quickly while my tablet is idle.,Technical support,Medium
+,I received the wrong colour and would like an exchange.,Complaint,Medium
+,My USB microphone is not detected in the sound settings.,Technical support,Medium
+,The headphones do not match the description and I would like my money back.,Complaint,Medium
+,Is the blue version of this keyboard available to buy?,Sales,Low
+,Do you sell replacement laptop chargers separately?,Sales,Low
+,The new printer keeps feeding two pages at once.,Technical support,Medium
+,My bank transfer reference was entered incorrectly. Can you match the payment?,Billing,Medium
+,I am disappointed with the installation service and would like someone to review it.,Complaint,Medium
+,Could you resend the receipt for our last order?,Billing,Medium
+,The courier returned my parcel to your warehouse. How can I receive it?,Delivery,Medium
+,What are your opening hours on Saturdays?,Other,Low
+,The monitor has a large scratch on its screen. Can I arrange a replacement?,Complaint,Medium
+,Could you send me a quotation for twelve desktop monitors?,Sales,Low
+,Are there any upcoming open days at your workshop?,Other,Low
+,The laptop screen flickers whenever I connect an external monitor.,Technical support,Medium
+,Do you have a public newsletter I can subscribe to?,Other,Low
+,My package was supposed to arrive yesterday. There has been no tracking update.,Delivery,Medium
+,I think the shipping charge was applied twice on my bill.,Billing,Medium
+,The packaging was fine but the computer case has a dent. Can you arrange a return?,Complaint,Medium
+,I cannot adjust the brightness on my external display.,Technical support,Medium
+,I need a credit note for a duplicate payment.,Billing,Medium
+,The GST amount on our invoice appears to be wrong.,Billing,Medium
+,My monitor displays no signal after I connect the HDMI cable.,Technical support,Medium
+,The product is smaller than advertised and I want to return it.,Complaint,Medium
+,I am unhappy with the quality of the repair. Can someone review my complaint?,Complaint,Medium
+,Could you provide a copy of the receipt for our records?,Billing,Medium
+,The extension lead is sparking when plugged in.,Technical support,High
+,I am looking for a suitable router for a small office. What options do you sell?,Sales,Low
+,My wireless keyboard keeps losing its connection to the computer.,Technical support,Medium
+,I paid the invoice yesterday but my account still shows unpaid.,Billing,Medium
+,Is there a cheaper alternative to this graphics card?,Sales,Low
+,My desktop fan makes a rattling sound. What should I check?,Technical support,Medium
+,The invoice due date differs from our agreed payment terms.,Billing,Medium
+,Do you offer a student discount on headphones?,Sales,Low
+,Please send a catalogue of the solar products you sell.,Sales,Low
+,My order contained the wrong model. How can I exchange it?,Complaint,Medium
+,I received a defective mouse and want to arrange a return.,Complaint,Medium
+,I purchased a headset and the advertised accessories were not included. I would like a replacement.,Complaint,Medium
+,How can I contact your community sponsorship team?,Other,Low
+,Can a school get educational pricing for thirty tablets?,Sales,Low
+,Can I buy a gift card for your store?,Sales,Low
+,We received two invoices for one order. Can you check?,Billing,Medium
