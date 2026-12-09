@@ -1,4 +1,4 @@
-# InboxPilot V2 — Customer operations
+# InboxPilot V3 — Customer operations
 
 Professional interface refresh; core V2 features and test datasets retained.
 
@@ -16,4 +16,22 @@ Stop the old server using Ctrl+C in its Command Prompt. Extract this ZIP into a 
 - Simple keyword-based safety override (not an exhaustive detector; can flag harmless mentions), applied after model response. Replies always require human review. No emails are sent.
 - Human category/priority edits, separate V2 browser history, CSV batch import/export and scoring. V1 history is not deleted, but is not imported into V2.
 - Server ignores query strings when routing, fixing the earlier 404.
-- Local-only Python server using standard library; selected local Ollama model; no additional Python packages. Use fictional or anonymised messages. Model may make errors and results can vary. Do not expose the server to the internet.
+- Local-only Python server with Ollama; Gmail integration requires the packages listed below. Use fictional or anonymised messages. Model may make errors and results can vary. Do not expose the server to the internet.
+
+## V3 — Gmail integration (local testing)
+
+The main dashboard and batch evaluation remain intact. The new Gmail workspace reads up to 20 recent inbox messages, imports selected message bodies, supports batch analysis of the first five using Ollama, and saves reviewed replies as threaded Gmail drafts. No automatic sending, deleting, marking as read, background monitoring or label changes. Emails and OAuth tokens in this workspace are held in process/browser memory, not persisted by the app; Google retains saved drafts. Attachments are not analysed. Large emails are truncated at 10,000 characters. No production security review has been performed.
+
+### First-time Google setup
+1. Go to https://console.cloud.google.com/ and create a project, e.g. InboxPilot Test.
+2. Enable Gmail API: https://console.cloud.google.com/apis/library/gmail.googleapis.com
+3. Under Google Auth Platform, configure Branding and Audience. Use External / Testing for your own Gmail test account, and add that email under Test users. Add the Gmail read-only and compose scopes under Data Access if requested. Personal mode may be available for a single-user project. Follow Google's official instructions: https://developers.google.com/workspace/gmail/api/quickstart/python
+4. Under Clients, create an OAuth client with application type Desktop app. Download its JSON, rename it to credentials.json, and put it next to app.py. Never commit it or share it. The file is ignored by Git.
+5. Open CMD inside this folder and run `python -m pip install -r requirements.txt`. Start with `python app.py` (close the previous server first). Keep Ollama running.
+6. Open http://127.0.0.1:8765/gmail.html in your browser, click Connect Gmail, choose the test account and grant permissions in Google's browser window. The app requests gmail.readonly and gmail.compose. The compose scope permits sending at Google's API level; this application implements no send operation. The auth session expires on restart; sign in again as needed. To revoke authorization entirely, remove the app from your Google Account's third-party connections.
+7. Load inbox, choose a test message, analyse, edit and review the response, then tick approval and click Save Gmail draft. Verify the draft in Gmail. Use a dedicated test mailbox with non-sensitive messages before using real data.
+
+Public GitHub Pages can serve only the demo; it cannot connect to your Gmail or run your Ollama model. Publishing a multi-user Gmail product requires Google's applicable restricted-scope verification, secure infrastructure, privacy controls and further testing. This is a local prototype.
+
+### Developer checks
+`python -m unittest -v test_gmail.py` runs offline tests of message parsing, reply threading and mocked Gmail operations. Real Google OAuth and Gmail API calls require a configured account and are not covered by these tests.
