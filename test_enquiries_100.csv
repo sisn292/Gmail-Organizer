@@ -1,4 +1,4 @@
-subject,message,expected_category,expected_priority
+﻿subject,message,expected_category,expected_priority
 ,My package was sent to the wrong suburb. Can you help locate it?,Delivery,Medium
 ,Only one of the three boxes in my shipment has arrived.,Delivery,Medium
 ,Is your showroom wheelchair accessible?,Other,Low

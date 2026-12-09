@@ -5,3 +5,8 @@ token*.json
 .venv/
 __pycache__/
 *.pyc
+
+business_settings.json
+business_settings.tmp
+*.sqlite3*
+.env*

@@ -1,4 +1,4 @@
-subject,message,expected_category,expected_priority
+﻿subject,message,expected_category,expected_priority
 ,"Hi, do you offer discounts if I purchase 20 laptops for my company?",Sales,Low
 ,My laptop arrived damaged and I would like a refund.,Complaint,Medium
 ,My computer keeps shutting down randomly. Can you help?,Technical support,Medium

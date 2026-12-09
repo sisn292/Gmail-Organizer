@@ -1,37 +1,32 @@
-# InboxPilot V3 — Customer operations
+# InboxPilot V6 — Customer operations
 
-Professional interface refresh; core V2 features and test datasets retained.
+A local-first customer enquiry assistant with opt-in Gmail monitoring, local Ollama analysis, an editable review queue and session analytics. Public GitHub Pages is a fictional interactive demonstration, not a connected service.
 
 ## Start on Windows
-Stop the old server using Ctrl+C in its Command Prompt. Extract this ZIP into a new folder. Open that folder, press Ctrl+L, type cmd, press Enter, then run `python app.py`. Keep the window open. Paste `http://127.0.0.1:8765/` into Chrome. Select Local AI and model `llama3.2:3b`. No new installation is required if Python and Ollama already work.
+1. Extract the project to a new folder. Stop the older server with Ctrl+C. Open CMD inside the new folder.
+2. Run `python -m pip install -r requirements.txt` and `ollama pull llama3.2:3b` if needed. Start Ollama.
+3. Run `python app.py`. Open `http://127.0.0.1:8765/` in Chrome. Keep Python and Ollama running, and keep the computer awake.
 
-## Evaluate the system
-1. Scroll to Batch testing & model evaluation. Select development_checks.csv. Select First 5 and Run batch. These are the same five examples used to identify V1 mistakes; do not call them an independent benchmark.
-2. Export the results. Confirm the smoking charger reply explicitly advises stopping use and escalation. Human safety review remains necessary.
-3. Select test_enquiries_100.csv. Run First 5 first to check the workflow, then Up to 100. Each request runs sequentially and may take substantial time on a CPU. Stop after current is available. Keep the server and browser open. Export results before refreshing the page.
-4. Review expected labels (synthetic, subjective) and the generated replies. Measure category/priority accuracy on successfully processed labelled cases, and report failure count separately. The export includes raw AI and final predictions, safety flags, replies and end-to-end elapsed seconds. The 100 cases are a new synthetic set, not a representative real-world dataset. Do not claim measured results until you run it. Do not compare the 5-case V1 baseline directly with the 100-case V2 result; run the same cases for a fair comparison.
+## Connect a test Gmail mailbox
+- In Google Cloud Console, create a project, enable Gmail API, configure OAuth consent (add your test account if in testing), and create a **Desktop app** OAuth client. Download its JSON, rename it `credentials.json`, and place it next to `app.py`. Never publish this file. `.gitignore` excludes credentials and token files.
+- In Gmail, create a custom label named `InboxPilot`. Apply it manually to test customer messages or configure a Gmail filter to route only customer enquiries to this label. This avoids scanning unrelated personal or business emails.
+- In InboxPilot → Automation, connect Gmail via Google sign-in and confirm requested read-only and compose permissions. Start monitoring. By default it processes newly received labelled inbox messages after start; optionally include the past 24 hours. A message added to the label much later than its arrival may fall outside the chosen window. The worker polls every 60 seconds **after a scan completes**, with sequential local AI inference. It checks up to 500 matching IDs per scan and retains at most 200 review items per session. This is not production-grade synchronization.
+- The worker runs on the local server even if the browser tab is closed. Pause stops new work and discards in-flight results. Shutdown, sleep or disconnect prevents continued monitoring. Reconnecting and starting again is manual. No always-on cloud hosting is included.
+- The worker heuristically skips automated messages and asks the model whether a message is a customer enquiry. Errors and skipped items can be inspected; failed items can be retried while monitoring. Review safety incidents manually. Classifications may be wrong.
+- In Review queue, edit category, priority, summary and response. Safety-flagged priority stays High. Save edits locally or explicitly approve and save a threaded Gmail draft. The app implements no sending, deleting or marking as read. The Gmail compose OAuth scope technically permits sending; the application does not implement it. Review full truncated messages in Gmail before approval. Saved drafts remain in Gmail. Repeated saves update the draft within the connected session; restarting can lose draft mappings.
+- Connection credentials and queue data stay in process memory except your locally downloaded OAuth credentials file. No mail contents are stored by the new dashboard. The legacy testing lab stores manual enquiries in browser storage; use synthetic data there. Disconnect clears the monitor queue and tokens locally; revoke access in your Google account to remove the app grant. No attachments are interpreted. Keep the server bound to localhost; this is a single-user prototype, not a secure multi-tenant hosted service.
 
-## Changes
-- Explicit category definitions, low-temperature structured JSON output and instructions against fabricated claims.
-- Simple keyword-based safety override (not an exhaustive detector; can flag harmless mentions), applied after model response. Replies always require human review. No emails are sent.
-- Human category/priority edits, separate V2 browser history, CSV batch import/export and scoring. V1 history is not deleted, but is not imported into V2.
-- Server ignores query strings when routing, fixing the earlier 404.
-- Local-only Python server with Ollama; Gmail integration requires the packages listed below. Use fictional or anonymised messages. Model may make errors and results can vary. Do not expose the server to the internet.
+## Analytics
+Queue metrics update when review fields change. Category bars are filterable by status; completion target is editable. Export CSV includes aggregate-analysis fields (date, category, priority, status, processing seconds), not message bodies or replies. Sample metrics are fictional and not performance claims. “Draft saved” does not mean sent or resolved.
 
-## V3 — Gmail integration (local testing)
+## Testing lab
+The prior manual demo, Ollama inference, batch CSV upload/export and scoring remain in `lab.html`. Use `development_checks.csv` for five regression cases, then `test_enquiries_100.csv` for synthetic evaluation. Compare engines using the same cases, report failures separately, and do not claim unmeasured accuracy. `gmail.html` retains the manual inbox tool.
 
-The main dashboard and batch evaluation remain intact. The new Gmail workspace reads up to 20 recent inbox messages, imports selected message bodies, supports batch analysis of the first five using Ollama, and saves reviewed replies as threaded Gmail drafts. No automatic sending, deleting, marking as read, background monitoring or label changes. Emails and OAuth tokens in this workspace are held in process/browser memory, not persisted by the app; Google retains saved drafts. Attachments are not analysed. Large emails are truncated at 10,000 characters. No production security review has been performed.
+Run `python -m unittest -v test_gmail test_monitor` for offline tests. Real Google OAuth/Gmail and live Ollama calls require the user's configured account and model. The monitor is polling-based and requires further testing before commercial use.
 
-### First-time Google setup
-1. Go to https://console.cloud.google.com/ and create a project, e.g. InboxPilot Test.
-2. Enable Gmail API: https://console.cloud.google.com/apis/library/gmail.googleapis.com
-3. Under Google Auth Platform, configure Branding and Audience. Use External / Testing for your own Gmail test account, and add that email under Test users. Add the Gmail read-only and compose scopes under Data Access if requested. Personal mode may be available for a single-user project. Follow Google's official instructions: https://developers.google.com/workspace/gmail/api/quickstart/python
-4. Under Clients, create an OAuth client with application type Desktop app. Download its JSON, rename it to credentials.json, and put it next to app.py. Never commit it or share it. The file is ignored by Git.
-5. Open CMD inside this folder and run `python -m pip install -r requirements.txt`. Start with `python app.py` (close the previous server first). Keep Ollama running.
-6. Open http://127.0.0.1:8765/gmail.html in your browser, click Connect Gmail, choose the test account and grant permissions in Google's browser window. The app requests gmail.readonly and gmail.compose. The compose scope permits sending at Google's API level; this application implements no send operation. The auth session expires on restart; sign in again as needed. To revoke authorization entirely, remove the app from your Google Account's third-party connections.
-7. Load inbox, choose a test message, analyse, edit and review the response, then tick approval and click Save Gmail draft. Verify the draft in Gmail. Use a dedicated test mailbox with non-sensitive messages before using real data.
+## Business intelligence and advanced automation
+Configure the approved business profile, response tone and signature in Business knowledge. Local AI uses these data for future replies. Verify all generated facts. The profile is stored locally in business_settings.json, excluded from Git. Never put secrets or customer records in it.
+Sales leads use category and purchase-intent keywords, not a verified revenue prediction. Review reminders flag pending reviews after a configurable number of hours; they do not prove a customer has not received a reply. Customer history groups the current session by address. Rules control lead detection, complaint escalation and review reminders. Public demo settings only last for the tab.
 
-Public GitHub Pages can serve only the demo; it cannot connect to your Gmail or run your Ollama model. Publishing a multi-user Gmail product requires Google's applicable restricted-scope verification, secure infrastructure, privacy controls and further testing. This is a local prototype.
-
-### Developer checks
-`python -m unittest -v test_gmail.py` runs offline tests of message parsing, reply threading and mocked Gmail operations. Real Google OAuth and Gmail API calls require a configured account and are not covered by these tests.
+## Cloud roadmap
+See CLOUD.md. No cloud hosting, multi-user login or production database is active. Never expose this local server publicly.
