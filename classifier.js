@@ -24,7 +24,7 @@ export function plan(rows,labels,action){
  const out=new Map();
  for(const m of rows){if(!m.selected)continue;let add=[],remove=[],name="";
  if(action==="label"){if(m.category==="Other")continue;name="Organizer - "+m.category;const l=labels.find(x=>x.type==="user"&&x.name===name);if(l&&m.labels.includes(l.id))continue;if(l)add=[l.id];}
- else if(action==="archive"){if(m.priority==="High"||m.labels.includes("STARRED")||!m.labels.includes("INBOX"))continue;remove=["INBOX"];}
+ else if(action==="archive"){if(m.priority==="High"||m.labels.includes("STARRED")||m.labels.includes("IMPORTANT")||!m.labels.includes("INBOX"))continue;remove=["INBOX"];}
  else if(action==="read"){if(!m.labels.includes("UNREAD"))continue;remove=["UNREAD"];}
  else continue;
  const k=JSON.stringify([name,add,remove]);if(!out.has(k))out.set(k,{name,add,remove,ids:[]});out.get(k).ids.push(m.id);

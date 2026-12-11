@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Gmail Organizer",
-  "version": "0.2.0",
-  "description": "Organize your Gmail with a private, review-first inbox workspace.",
+  "version": "0.3.0",
+  "description": "Clean your Gmail inbox with smart folders, reviewed bulk actions and customizable themes.",
   "permissions": [
     "identity",
     "storage"
