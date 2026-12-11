@@ -5,7 +5,7 @@ export async function request(token,path,body){
  const raw=await r.text();return raw?JSON.parse(raw):{};
 }
 export async function connect(){
- if(chrome.runtime.getManifest().oauth2.client_id.startsWith("YOUR_"))throw Error("Developer setup required: configure the OAuth client in manifest.json. See README.");
+ if(!chrome.runtime.getManifest().oauth2?.client_id || chrome.runtime.getManifest().oauth2.client_id.startsWith("YOUR_"))throw Error("Developer setup required: configure the OAuth client in manifest.json. See README.");
  const r=await chrome.identity.getAuthToken({interactive:true});if(!r.token)throw Error("Sign-in was not completed.");
  if(r.grantedScopes&&!r.grantedScopes.includes("https://www.googleapis.com/auth/gmail.modify"))throw Error("Gmail permission was not granted.");
  const p=await request(r.token,"/profile");return {token:r.token,email:p.emailAddress};
