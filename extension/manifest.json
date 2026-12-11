@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Inbox Organizer for Gmail",
+  "version": "0.1.0",
+  "description": "Review and organize Gmail with local email classification.",
+  "permissions": [
+    "identity"
+  ],
+  "host_permissions": [
+    "https://gmail.googleapis.com/*"
+  ],
+  "oauth2": {
+    "client_id": "YOUR_CHROME_EXTENSION_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.modify"
+    ]
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Open Inbox Organizer"
+  }
+}
